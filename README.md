@@ -21,10 +21,11 @@ node ./node_modules/@skyux-sdk/pipeline-settings/resolvers/node-version.js <repo
 | 14+                  | 24      | 24               |
 | 13                   | 22      | 24               |
 | 10–12                | 20      | 20               |
-| Below 10 / not found | 18      | 18               |
+| Below 10 / not found | 22      | 22               |
 
-A valid `.nvmrc` (`18`, `20`, `22`, or `24`) in the project folder overrides the mapping,
-except when `next` is set and SKY UX is installed.
+A valid `.nvmrc` (`22` or `24`) in the project folder overrides the mapping, except when
+`next` is set and SKY UX is installed. Any other `.nvmrc` value (including `18` or `20`)
+is ignored and the mapping applies.
 
 If `<repoPath>` does not contain a `package-lock.json`, the script fails — except for a
 deactivated SKY UX project (a `skyuxconfig.json` with `"deactivated": true` and no

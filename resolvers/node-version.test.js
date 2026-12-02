@@ -65,9 +65,9 @@ test('reads SKY UX version from a legacy (v2) lockfile', () => {
   assert.strictEqual(nodeVersion(repoPath), '24');
 });
 
-test('maps SKY UX 9 to Node 18', () => {
+test('maps SKY UX 9 to Node 22', () => {
   writeLock('9.5.0');
-  assert.strictEqual(nodeVersion(repoPath), '18');
+  assert.strictEqual(nodeVersion(repoPath), '22');
 });
 
 test('maps SKY UX 10 to Node 20', () => {
@@ -100,26 +100,50 @@ test('maps SKY UX 15 to Node 24', () => {
   assert.strictEqual(nodeVersion(repoPath), '24');
 });
 
-test('floors to Node 18 when SKY UX is absent', () => {
+test('floors to Node 22 when SKY UX is absent', () => {
   writeLock(undefined);
-  assert.strictEqual(nodeVersion(repoPath), '18');
+  assert.strictEqual(nodeVersion(repoPath), '22');
 });
 
-test('floors to Node 18 when the SKY UX version is unparseable', () => {
+test('floors to Node 22 when the SKY UX version is unparseable', () => {
   writeLock('not-a-version');
-  assert.strictEqual(nodeVersion(repoPath), '18');
+  assert.strictEqual(nodeVersion(repoPath), '22');
 });
 
 test('honors a valid exact .nvmrc value', () => {
   writeLock('14.0.0');
-  writeNvmrc('20');
-  assert.strictEqual(nodeVersion(repoPath), '20');
+  writeNvmrc('22');
+  assert.strictEqual(nodeVersion(repoPath), '22');
 });
 
 test('honors a .nvmrc patch version by its major', () => {
   writeLock('14.0.0');
+  writeNvmrc('22.11.0\n');
+  assert.strictEqual(nodeVersion(repoPath), '22');
+});
+
+test('ignores a .nvmrc of Node 20 for SKY UX 14 and uses the mapping', () => {
+  writeLock('14.0.0');
+  writeNvmrc('20');
+  assert.strictEqual(nodeVersion(repoPath), '24');
+});
+
+test('ignores a .nvmrc patch version of Node 20 for SKY UX 13 and uses the mapping', () => {
+  writeLock('13.0.0');
   writeNvmrc('20.11.0\n');
+  assert.strictEqual(nodeVersion(repoPath), '22');
+});
+
+test('ignores a .nvmrc of Node 18 for SKY UX 12 and uses the mapping', () => {
+  writeLock('12.0.0');
+  writeNvmrc('18');
   assert.strictEqual(nodeVersion(repoPath), '20');
+});
+
+test('ignores a .nvmrc of Node 20 when SKY UX is absent and floors to Node 22', () => {
+  writeLock(undefined);
+  writeNvmrc('20');
+  assert.strictEqual(nodeVersion(repoPath), '22');
 });
 
 test('ignores an unsupported .nvmrc value and falls through to the mapping', () => {
@@ -136,8 +160,8 @@ test('ignores .nvmrc when next is set and SKY UX is present', () => {
 
 test('honors .nvmrc when next is set but SKY UX is absent', () => {
   writeLock(undefined);
-  writeNvmrc('20');
-  assert.strictEqual(nodeVersion(repoPath, true), '20');
+  writeNvmrc('24');
+  assert.strictEqual(nodeVersion(repoPath, true), '24');
 });
 
 test('throws when package-lock.json is missing', () => {

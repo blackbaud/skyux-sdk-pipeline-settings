@@ -12,7 +12,7 @@
   "author": "Blackbaud, Inc.",
   "license": "ISC",
   "dependencies": {
-    "cross-spawn": "7.0.6",
+    "cross-spawn": "7.1.2",
     "fs-extra": "10.1.0",
     "karma-chrome-launcher": "3.2.0",
     "karma-junit-reporter": "2.0.1",

@@ -2,12 +2,11 @@
 
 const fs = require('node:fs');
 
-const node18 = '18';
 const node20 = '20';
 const node22 = '22';
 const node24 = '24';
 
-const supportedNvmrcVersions = [node18, node20, node22, node24];
+const supportedNvmrcVersions = [node22, node24];
 
 // Returned for a deactivated project (see `isDeactivated`) that has no
 // package-lock.json to inspect.
@@ -108,7 +107,7 @@ function nodeVersion(repoPath, next) {
     return node20;
   }
 
-  return node18;
+  return node22;
 }
 
 module.exports = { nodeVersion };
